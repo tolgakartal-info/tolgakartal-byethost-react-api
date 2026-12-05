@@ -32,27 +32,11 @@ class AppServiceProvider extends ServiceProvider
             return true;
         });
 
-        // Sanctum Bearer token şemasını ortak bir değişkende tanımla
-        $addSanctumSecurity = function (OpenApi $openApi) {
-            $openApi->secure(
-                SecurityScheme::http('bearer', 'Sanctum')
-            );
-        };
-
-        // v1 API Kaydı ve Sanctum entegrasyonu
-        Scramble::registerApi('v1', [
-            'api_path' => 'api/v1',
-            'info' => [
-                'version' => '1.0.0',
-            ],
-        ])->withDocumentTransformers($addSanctumSecurity);
-
-        // v2 API Kaydı ve Sanctum entegrasyonu
-        Scramble::registerApi('v2', [
-            'api_path' => 'api/v2',
-            'info' => [
-                'version' => '2.0.0',
-            ],
-        ])->withDocumentTransformers($addSanctumSecurity);
+        Scramble::configure()
+            ->withDocumentTransformers(function (OpenApi $openApi) {
+                $openApi->secure(
+                    SecurityScheme::http('bearer', 'Sanctum')
+                );
+            });
     }
 }
