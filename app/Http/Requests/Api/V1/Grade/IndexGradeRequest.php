@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests\Api;
+namespace App\Http\Requests\Api\V1\Grade;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class IndexNoteRequest extends FormRequest
+class IndexGradeRequest extends FormRequest
 {
     public function authorize(): bool
     {

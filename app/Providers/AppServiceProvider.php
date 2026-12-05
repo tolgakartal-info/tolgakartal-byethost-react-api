@@ -16,7 +16,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Varsayılan /docs/api rotasını devre dışı bırakır
+        Scramble::ignoreDefaultRoutes();
     }
 
     /**
@@ -26,6 +27,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Schema::defaultStringLength(191);
 
+        // Sadece API dokümantasyonunu görüntüleme izni verir
         Gate::define('viewApiDocs', function ($user = null) {
             return true;
         });

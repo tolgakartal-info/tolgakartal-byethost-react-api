@@ -4,9 +4,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Api\LessonController;
 use App\Http\Controllers\Api\NoteController;
+use App\Http\Controllers\Api\GradeController;
 
 Route::get('/lessons', [LessonController::class, 'index']);
 Route::get('/notes', [NoteController::class, 'index']);
+Route::get('/grade', [GradeController::class, 'index']);
 Route::get('/notes/{id}', [NoteController::class, 'show']);
 
 Route::post('/auth/login', [AuthController::class, 'login']);
