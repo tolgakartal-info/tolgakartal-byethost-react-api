@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Api\V1\LessonController;
+use App\Http\Controllers\Api\V1\NoteController;
+use App\Http\Controllers\Api\V1\GradeController;
+
+Route::get('/lessons', [LessonController::class, 'index']);
+Route::get('/notes', [NoteController::class, 'index']);
+Route::get('/grade', [GradeController::class, 'index']);
+Route::get('/notes/{id}', [NoteController::class, 'show']);
+
+Route::post('/auth/login', [AuthController::class, 'login']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/auth/me', [AuthController::class, 'me']);
+    Route::post('/auth/logout', [AuthController::class, 'logout']);
+
+    Route::prefix('admin')->group(function () {
+        Route::post('/lessons', [LessonController::class, 'store']);
+
+        Route::post('/notes', [NoteController::class, 'store']);
+        Route::delete('/notes/{note}', [NoteController::class, 'destroy']); // Slash eklendi
+        Route::put('/notes/{note}', [NoteController::class, 'update']);
+    });
+});

@@ -16,7 +16,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Varsayılan /docs/api rotasını devre dışı bırakır
+        Scramble::ignoreDefaultRoutes();
     }
 
     /**
@@ -26,19 +27,32 @@ class AppServiceProvider extends ServiceProvider
     {
         Schema::defaultStringLength(191);
 
-        Gate::before(function ($user, $ability) {
-            return true;
-        });
-
+        // Sadece API dokümantasyonunu görüntüleme izni verir
         Gate::define('viewApiDocs', function ($user = null) {
             return true;
         });
 
-        Scramble::configure()
-            ->withDocumentTransformers(function (OpenApi $openApi) {
-                $openApi->secure(
-                    SecurityScheme::http('bearer', 'Sanctum')
-                );
-            });
+        // Sanctum Bearer token şemasını ortak bir değişkende tanımla
+        $addSanctumSecurity = function (OpenApi $openApi) {
+            $openApi->secure(
+                SecurityScheme::http('bearer', 'Sanctum')
+            );
+        };
+
+        // v1 API Kaydı ve Sanctum entegrasyonu
+        Scramble::registerApi('v1', [
+            'api_path' => 'api/v1',
+            'info' => [
+                'version' => '1.0.0',
+            ],
+        ])->withDocumentTransformers($addSanctumSecurity);
+
+        // v2 API Kaydı ve Sanctum entegrasyonu
+        Scramble::registerApi('v2', [
+            'api_path' => 'api/v2',
+            'info' => [
+                'version' => '2.0.0',
+            ],
+        ])->withDocumentTransformers($addSanctumSecurity);
     }
 }

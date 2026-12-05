@@ -6,20 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Run the migrations.
+     */
     public function up(): void
     {
-        Schema::create('notes', function (Blueprint $table) {
+        Schema::create('lesson_statuses', function (Blueprint $table) {
             $table->id();
-            // İlişki varsa örneğin:
-            // $table->foreignId('lesson_id')->nullable()->constrained()->nullOnDelete();
-            $table->string('title');
-            $table->text('content');
+            $table->text('name');
             $table->timestamps();
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
-        Schema::dropIfExists('notes');
+        Schema::dropIfExists('lesson_statuses');
     }
 };
