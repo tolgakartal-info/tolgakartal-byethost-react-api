@@ -14,8 +14,9 @@ class UpdateGradeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['sometimes', 'required', 'string', 'max:255'],
-            'content' => ['sometimes', 'nullable', 'string'],
+            'name' => ['sometimes','required', 'string', 'max:255'],
+            'short_name' => ['nullable', 'string'],
+            'slug'=> ['sometimes','required', 'string', 'max:255'],
         ];
     }
 }

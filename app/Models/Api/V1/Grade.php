@@ -15,6 +15,7 @@ class Grade extends Model
     protected $fillable = [
         'name',
         'short_name',
+        'slug',
     ];
 
     protected static function newFactory(): GradeFactory
