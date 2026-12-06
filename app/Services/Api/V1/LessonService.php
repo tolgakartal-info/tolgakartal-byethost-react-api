@@ -22,6 +22,11 @@ class LessonService
 
     public function find(Lesson $lesson): Lesson
     {
+        $lesson->load([
+            'grade:id,name',
+            'lesson_status:id,name',
+        ]);
+
         return $lesson;
     }
 

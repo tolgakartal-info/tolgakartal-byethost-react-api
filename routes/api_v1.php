@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\NoteController;
 use App\Http\Controllers\Api\V1\GradeController;
 
 Route::get('/lessons', [LessonController::class, 'index']);
+Route::get('/lessons/{lesson}', [LessonController::class, 'show']);
 Route::get('/notes', [NoteController::class, 'index']);
 Route::get('/grade', [GradeController::class, 'index']);
 Route::get('/notes/{id}', [NoteController::class, 'show']);
