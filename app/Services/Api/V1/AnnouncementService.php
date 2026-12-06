@@ -7,17 +7,25 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class AnnouncementService
 {
-    public function paginate(int $perPage = 15): LengthAwarePaginator
+    public function paginate(int $perPage = 15, ?string $gradeSlug = null): LengthAwarePaginator
     {
         return Announcement::query()
-            ->with('priority')
+            ->with(['grade', 'priority'])
+            ->when($gradeSlug, function ($query, string $slug) {
+                $query->whereHas('grade', function ($q) use ($slug) {
+                    $q->where('slug', $slug);
+                });
+            })
             ->latest('id')
             ->paginate($perPage);
     }
 
-    public function find(Announcement $announcement): Announcement
+    public function findById(int $id): Announcement
     {
-        return $announcement->load('priority');
+        return Announcement::query()
+            ->with('grade')
+            ->with('priority')
+            ->findOrFail($id);
     }
 
     public function create(array $data): Announcement

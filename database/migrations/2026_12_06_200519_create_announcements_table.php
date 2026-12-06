@@ -12,6 +12,10 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('content')->nullable();
+            $table->foreignId('grade_id')
+                ->nullable()
+                ->constrained('grades')
+                ->nullOnDelete();
             $table->foreignId('priority_id')
                 ->nullable()
                 ->constrained('priorities')

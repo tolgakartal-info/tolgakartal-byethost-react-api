@@ -15,12 +15,14 @@ class Announcement extends Model
     protected $fillable = [
         'title',
         'content',
+        'grade_id',
         'priority_id',
         'created_at',
         'updated_at',
     ];
 
     protected $casts = [
+        'grade_id' => 'integer',
         'priority_id' => 'integer',
         'created_at' => 'date',
         'updated_at' => 'date',
@@ -29,5 +31,10 @@ class Announcement extends Model
     public function priority(): BelongsTo
     {
         return $this->belongsTo(Priority::class);
+    }
+
+    public function grade(): BelongsTo
+    {
+        return $this->belongsTo(Grade::class);
     }
 }

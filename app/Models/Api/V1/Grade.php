@@ -22,4 +22,9 @@ class Grade extends Model
     {
         return GradeFactory::new();
     }
+
+    public function announcements(): HasMany
+    {
+        return $this->hasMany(Announcement::class);
+    }
 }
