@@ -5,8 +5,12 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Api\V1\LessonController;
 use App\Http\Controllers\Api\V1\NoteController;
 use App\Http\Controllers\Api\V1\GradeController;
+use App\Http\Controllers\Api\V1\AnnouncementController;
+use App\Http\Controllers\Api\V1\PriorityController;
 
 Route::get('/lessons', [LessonController::class, 'index']);
+Route::get('/priorities', [PriorityController::class, 'index']);
+Route::get('/announcements',[AnnouncementController::class, 'index']);
 Route::get('/lessons/{lesson}', [LessonController::class, 'show']);
 Route::get('/notes', [NoteController::class, 'index']);
 Route::get('/grade', [GradeController::class, 'index']);
