@@ -11,9 +11,8 @@ class GradeResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'title' => $this->title,
-            'name' => $this->name,
-            'content' => $this->content,
+            'name' => $this->name, 
+            'slug' => $this->slug, 
             'created_at' => $this->created_at?->toISOString(),
             'updated_at' => $this->updated_at?->toISOString(),
         ];

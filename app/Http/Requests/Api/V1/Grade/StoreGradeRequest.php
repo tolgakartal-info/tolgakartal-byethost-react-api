@@ -14,8 +14,9 @@ class StoreGradeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'max:255'],
-            'content' => ['nullable', 'string'],
+            'name' => ['required', 'string', 'max:255'],
+            'short_name' => ['nullable', 'string'],
+            'slug'=> ['required', 'string', 'max:255'],
         ];
     }
 }

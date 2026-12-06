@@ -11,9 +11,15 @@ class GradeFactory extends Factory
 
     public function definition(): array
     {
+        $name = fake()->unique()->randomElement([
+            '5. Sınıf',
+            '6. Sınıf',
+        ]);
+
         return [
-            'title' => fake()->sentence(3),
-            'content' => fake()->paragraph(),
+            'name' => $name,
+            'short_name' => Str::before($name, ' '),
+            'slug' => Str::slug($name, '-', 'tr'),
         ];
     }
 }
