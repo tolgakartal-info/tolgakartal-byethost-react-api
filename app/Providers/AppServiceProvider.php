@@ -11,32 +11,37 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        // Varsayılan /docs/api rotasını devre dışı bırakır
         Scramble::ignoreDefaultRoutes();
+
+        $addSanctumSecurity = function (OpenApi $openApi) {
+            $openApi->secure(
+                SecurityScheme::http('bearer', 'Sanctum')
+            );
+        };
+
+        Scramble::registerApi('v1', [
+            'api_path' => 'api/v1',
+            'info' => [
+                'version' => '1.0.0',
+            ],
+        ])->withDocumentTransformers($addSanctumSecurity);
+
+        Scramble::registerApi('v2', [
+            'api_path' => 'api/v2',
+            'info' => [
+                'version' => '2.0.0',
+            ],
+        ])->withDocumentTransformers($addSanctumSecurity);
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         Schema::defaultStringLength(191);
 
-        // Sadece API dokümantasyonunu görüntüleme izni verir
         Gate::define('viewApiDocs', function ($user = null) {
             return true;
         });
-
-        Scramble::configure()
-            ->withDocumentTransformers(function (OpenApi $openApi) {
-                $openApi->secure(
-                    SecurityScheme::http('bearer', 'Sanctum')
-                );
-            });
     }
 }
