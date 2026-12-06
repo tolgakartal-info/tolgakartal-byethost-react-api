@@ -15,6 +15,6 @@ class IndexLessonRequest extends FormRequest
     {
         return [
         'grade_id' => ['required', 'integer', 'exists:grades,id'],
-    ];
+        ];
     }
 }
