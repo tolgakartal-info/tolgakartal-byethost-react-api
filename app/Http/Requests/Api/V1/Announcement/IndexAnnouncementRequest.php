@@ -14,7 +14,8 @@ class IndexAnnouncementRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // Query filtrelerini buraya ekleyebilirsiniz
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'grade' => ['nullable', 'string', 'max:191'],
         ];
     }
 }

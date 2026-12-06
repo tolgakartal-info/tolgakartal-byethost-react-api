@@ -17,6 +17,7 @@ class StoreAnnouncementRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:255'],
             'content' => ['nullable', 'string'],
+            'grade_id'=> ['required', 'integer', Rule::exists('grades', 'id')],
             'priority_id' => ['required', 'integer', Rule::exists('priorities', 'id')],
             'create_at' => ['required', 'date'],
             'update_at' => ['required', 'date'],

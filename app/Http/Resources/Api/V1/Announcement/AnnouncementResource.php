@@ -13,6 +13,12 @@ class AnnouncementResource extends JsonResource
             'id' => $this->id,
             'title' => $this->title,
             'content' => $this->content,
+            'grade_id'=> $this->grade_id,
+            'grade' => $this->whenLoaded('grade', fn () => [
+                'id' => $this->grade->id,
+                'name' => $this->grade->name,
+                'slug' => $this->grade->slug,
+            ]),
             'priority_id' => $this->priority_id,
             'priority' => $this->whenLoaded('priority', fn () => [
                 'id' => $this->priority->id,
