@@ -10,7 +10,9 @@ use App\Http\Controllers\Api\V1\PriorityController;
 
 Route::get('/lessons', [LessonController::class, 'index']);
 Route::get('/priorities', [PriorityController::class, 'index']);
+Route::get('/priorities{priority}', [PriorityController::class, 'show']);
 Route::get('/announcements',[AnnouncementController::class, 'index']);
+Route::get('/announcements{announcement}',[AnnouncementController::class, 'show']);
 Route::get('/lessons/{lesson}', [LessonController::class, 'show']);
 Route::get('/notes', [NoteController::class, 'index']);
 Route::get('/grade', [GradeController::class, 'index']);
