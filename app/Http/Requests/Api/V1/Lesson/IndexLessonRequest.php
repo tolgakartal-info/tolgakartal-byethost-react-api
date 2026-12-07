@@ -14,7 +14,9 @@ class IndexLessonRequest extends FormRequest
     public function rules(): array
     {
         return [
+        //'term_id' => ['required', 'integer', 'exists:terms,id'],
         'grade_id' => ['required', 'integer', 'exists:grades,id'],
+        //'lesson_status_id' => ['required', 'integer', 'exists:lesson_status,id'],
         ];
     }
 }

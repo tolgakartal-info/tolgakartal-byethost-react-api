@@ -11,12 +11,14 @@ class LessonService
     public function paginate(int $perPage = 10,$gradeId = 0 ): LengthAwarePaginator
     {
         return Lesson::query()
-        ->with('grade:id,name')
+        ->with('term:id,name')
+        ->with('grade:id,name') 
+        ->with('lesson_status:id,name')  
         ->when($gradeId, function ($query, int $gradeId) {
             $query->where('grade_id', $gradeId);
         })
-        ->with('lesson_status:id,name') 
         ->latest()
+        ->orderBy('term_id')
         ->orderBy('week')
         ->paginate($perPage);
     }
@@ -24,6 +26,7 @@ class LessonService
     public function find(Lesson $lesson): Lesson
     {
         $lesson->load([
+            'term:id,name',
             'grade:id,name',
             'lesson_status:id,name',
         ]);

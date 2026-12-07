@@ -4,6 +4,7 @@ namespace App\Models\Api\V1;
 
 use App\Models\Api\V1\Grade;
 use App\Models\Api\V1\LessonStatus;
+use App\Models\Api\V1\Term;
 use Database\Factories\Api\V1\LessonFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -16,6 +17,7 @@ class Lesson extends Model
     protected $table = 'lessons';
 
     protected $fillable = [
+        'term_id',
         'grade_id',
         'title',
         'week',
@@ -23,6 +25,11 @@ class Lesson extends Model
         'content',
         'lesson_status_id',
     ];
+
+    public function term(): BelongsTo
+    {
+        return $this->belongsTo(Term::class, 'term_id');
+    }
 
     public function grade(): BelongsTo
     {
