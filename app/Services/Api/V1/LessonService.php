@@ -17,6 +17,7 @@ class LessonService
         })
         ->with('lesson_status:id,name') 
         ->latest()
+        ->orderBy('week')
         ->paginate($perPage);
     }
 

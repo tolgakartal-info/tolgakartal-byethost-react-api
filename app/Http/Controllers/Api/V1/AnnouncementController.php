@@ -21,6 +21,9 @@ class AnnouncementController extends Controller
     {
     }
 
+    /**
+     *  Get List Announcements Pagination
+     */
     public function index(IndexAnnouncementRequest $request): AnnouncementCollection
     {
         $perPage = max(1, min(100, (int) $request->integer('per_page', 15)));
@@ -43,7 +46,11 @@ class AnnouncementController extends Controller
             ->setStatusCode(201);
     }
 
-    public function byGrade(Request $request, string $slug): AnnouncementCollection
+    /**
+     *  Get By Slug To List Announcements
+     */
+
+    public function bySlug(Request $request, string $slug): AnnouncementCollection
     {
         $perPage = max(1, min(100, (int) $request->integer('per_page', 15)));
 
@@ -55,6 +62,9 @@ class AnnouncementController extends Controller
         return new AnnouncementCollection($items);
     }
 
+    /**
+     *  Get By Id To Announcement
+     */
     public function show(ShowAnnouncementRequest $request, int $id): AnnouncementResource
     {
         $announcement = $this->announcementService->findById($id);
@@ -62,6 +72,9 @@ class AnnouncementController extends Controller
         return new AnnouncementResource($announcement);
     }
 
+    /**
+     *  Update Announcement
+     */
     public function update(UpdateAnnouncementRequest $request, Announcement $announcement): AnnouncementResource
     {
         $updated = $this->announcementService->update($announcement, $request->validated());
@@ -69,6 +82,9 @@ class AnnouncementController extends Controller
         return new AnnouncementResource($updated);
     }
 
+    /**
+     *  Delete Announcement
+     */
     public function destroy(DestroyAnnouncementRequest $request, Announcement $announcement): JsonResponse
     {
         $this->announcementService->delete($announcement);

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 class AuthController extends Controller
 {
     /**
-     * Giriş Yap
+     * Log In
      */
     public function login(Request $request)
     {
@@ -43,7 +43,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Aktif Kullanıcı Bilgileri
+     * Active User Info
      */
     public function me(Request $request)
     {
@@ -51,7 +51,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Çıkış Yap
+     * Log Out
      */
     public function logout(Request $request)
     {
