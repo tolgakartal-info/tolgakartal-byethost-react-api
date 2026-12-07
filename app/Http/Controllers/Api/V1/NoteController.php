@@ -19,7 +19,9 @@ class NoteController extends Controller
     public function __construct(protected NoteService $noteService)
     {
     }
-
+    /**
+     *  Get List Notes Pagination
+     */
     public function index(IndexNoteRequest $request): NoteCollection
     {
         $perPage = max(1, min(100, (int) $request->integer('per_page', 15)));
@@ -28,6 +30,9 @@ class NoteController extends Controller
         return new NoteCollection($items);
     }
 
+    /**
+     *  Get Add New Note
+     */
     public function store(StoreNoteRequest $request): JsonResponse
     {
         $note = $this->noteService->create($request->validated());
@@ -37,11 +42,17 @@ class NoteController extends Controller
             ->setStatusCode(201);
     }
 
+    /**
+     *  Get By Id Note
+     */
     public function show(ShowNoteRequest $request, Note $note): NoteResource
     {
         return new NoteResource($this->noteService->find($note));
     }
 
+    /**
+     *  Update Note
+     */
     public function update(UpdateNoteRequest $request, Note $note): NoteResource
     {
         $updated = $this->noteService->update($note, $request->validated());
@@ -49,6 +60,9 @@ class NoteController extends Controller
         return new NoteResource($updated);
     }
 
+    /**
+     *  Delete Note
+     */
     public function destroy(DestroyNoteRequest $request, Note $note): JsonResponse
     {
         $this->noteService->delete($note);

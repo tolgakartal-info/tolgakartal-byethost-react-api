@@ -20,6 +20,9 @@ class GradeController extends Controller
     {
     }
 
+    /**
+     *  Get List Grades Pagination
+     */
     public function index(IndexGradeRequest $request): GradeCollection
     {
         $perPage = max(1, min(100, (int) $request->integer('per_page', 15)));
@@ -28,6 +31,9 @@ class GradeController extends Controller
         return new GradeCollection($items);
     }
 
+    /**
+     *  Add New Grade
+     */
     public function store(StoreGradeRequest $request): JsonResponse
     {
         $grade = $this->gradeService->create($request->validated());
@@ -37,11 +43,17 @@ class GradeController extends Controller
             ->setStatusCode(201);
     }
 
+    /**
+     *  Get Grade By Id
+     */
     public function show(ShowGradeRequest $request, Grade $grade): GradeResource
     {
         return new GradeResource($this->gradeService->find($grade));
     }
 
+    /**
+     *  Update Grade
+     */
     public function update(UpdateGradeRequest $request, Grade $grade): GradeResource
     {
         $updated = $this->gradeService->update($grade, $request->validated());
@@ -49,6 +61,9 @@ class GradeController extends Controller
         return new GradeResource($updated);
     }
 
+    /**
+     *  Delete Grade
+     */
     public function destroy(DestroyGradeRequest $request, Grade $grade): JsonResponse
     {
         $this->gradeService->delete($grade);

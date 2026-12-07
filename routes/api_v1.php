@@ -14,7 +14,7 @@ Route::get('/priorities/{priority}', [PriorityController::class, 'show']);
 Route::get('/announcements', [AnnouncementController::class, 'index']);
 Route::get('/announcements/{id}', [AnnouncementController::class, 'show'])
     ->whereNumber('id');
-Route::get('/announcements/{slug}', [AnnouncementController::class, 'byGrade'])
+Route::get('/announcements/{slug}', [AnnouncementController::class, 'bySlug'])
     ->where('slug', '[a-z0-9-]+');
 Route::get('/lessons/{lesson}', [LessonController::class, 'show']);
 Route::get('/notes', [NoteController::class, 'index']);

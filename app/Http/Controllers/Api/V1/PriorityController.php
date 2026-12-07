@@ -19,7 +19,10 @@ class PriorityController extends Controller
     public function __construct(protected PriorityService $priorityService)
     {
     }
-
+    
+    /**
+     *  Get List Priority
+     */
     public function index(IndexPriorityRequest $request): PriorityCollection
     {
         $items = $this->priorityService->getAll();
@@ -27,6 +30,9 @@ class PriorityController extends Controller
         return new PriorityCollection($items);
     }
 
+    /**
+     *  Add New Priority
+     */
     public function store(StorePriorityRequest $request): JsonResponse
     {
         $priority = $this->priorityService->create($request->validated());
@@ -36,11 +42,17 @@ class PriorityController extends Controller
             ->setStatusCode(201);
     }
 
+    /**
+     *  Get Priority By Id
+     */
     public function show(ShowPriorityRequest $request, Priority $priority): PriorityResource
     {
         return new PriorityResource($this->priorityService->find($priority));
     }
 
+    /**
+     *  Update Priority
+     */
     public function update(UpdatePriorityRequest $request, Priority $priority): PriorityResource
     {
         $updated = $this->priorityService->update($priority, $request->validated());
@@ -48,6 +60,9 @@ class PriorityController extends Controller
         return new PriorityResource($updated);
     }
 
+    /**
+     *  Delete Priority
+     */
     public function destroy(DestroyPriorityRequest $request, Priority $priority): JsonResponse
     {
         $this->priorityService->delete($priority);

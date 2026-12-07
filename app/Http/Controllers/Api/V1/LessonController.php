@@ -20,6 +20,9 @@ class LessonController extends Controller
     {
     }
 
+    /**
+     *  Get List Lessons Pagination
+     */
     public function index(IndexLessonRequest $request): LessonCollection
     {
         $perPage = max(1, min(100, (int) $request->integer('per_page', 10)));
@@ -28,6 +31,9 @@ class LessonController extends Controller
         return new LessonCollection($items);
     }
 
+    /**
+     *  Add New Announcement
+     */
     public function store(StoreLessonRequest $request): JsonResponse
     {
         $lesson = $this->lessonService->create($request->validated());
@@ -37,11 +43,17 @@ class LessonController extends Controller
             ->setStatusCode(201);
     }
 
+    /**
+     *  Get Lesson By Id
+     */
     public function show(ShowLessonRequest $request, Lesson $lesson): LessonResource
     {
         return new LessonResource($this->lessonService->find($lesson));
     }
 
+    /**
+     *  Update Lesson
+     */
     public function update(UpdateLessonRequest $request, Lesson $lesson): LessonResource
     {
         $updated = $this->lessonService->update($lesson, $request->validated());
@@ -49,6 +61,9 @@ class LessonController extends Controller
         return new LessonResource($updated);
     }
 
+    /**
+     *  Delete Lesson
+     */
     public function destroy(DestroyLessonRequest $request, Lesson $lesson): JsonResponse
     {
         $this->lessonService->delete($lesson);
