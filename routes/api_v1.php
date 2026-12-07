@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\NoteController;
 use App\Http\Controllers\Api\V1\GradeController;
 use App\Http\Controllers\Api\V1\AnnouncementController;
 use App\Http\Controllers\Api\V1\PriorityController;
+use App\Http\Controllers\Api\V1\TermController;
 
 Route::get('/lessons', [LessonController::class, 'index']);
 Route::get('/priorities', [PriorityController::class, 'index']);
@@ -20,6 +21,7 @@ Route::get('/lessons/{lesson}', [LessonController::class, 'show']);
 Route::get('/notes', [NoteController::class, 'index']);
 Route::get('/grade', [GradeController::class, 'index']);
 Route::get('/notes/{id}', [NoteController::class, 'show']);
+Route::get('/terms', [TermController::class, 'index']);
 
 Route::post('/auth/login', [AuthController::class, 'login']);
 

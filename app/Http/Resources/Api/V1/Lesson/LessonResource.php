@@ -14,6 +14,7 @@ class LessonResource extends JsonResource
             'week' =>$this->week,
             'title' => $this->title,
             'content' => $this->content,
+            'term' =>$this->whenLoaded('term'),
             'grade' =>$this->whenLoaded('grade'),
             'lesson_status' =>$this->whenLoaded('lesson_status'),
             'created_at' => $this->created_at?->toISOString(),
