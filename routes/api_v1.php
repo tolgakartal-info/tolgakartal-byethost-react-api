@@ -8,8 +8,10 @@ use App\Http\Controllers\Api\V1\GradeController;
 use App\Http\Controllers\Api\V1\AnnouncementController;
 use App\Http\Controllers\Api\V1\PriorityController;
 use App\Http\Controllers\Api\V1\TermController;
+use App\Http\Controllers\Api\V1\DownloadController;
 
 Route::get('/lessons', [LessonController::class, 'index']);
+Route::get('/downloads', [DownloadController::class, 'index']);
 Route::get('/priorities', [PriorityController::class, 'index']);
 Route::get('/priorities/{priority}', [PriorityController::class, 'show']);
 Route::get('/announcements', [AnnouncementController::class, 'index']);
