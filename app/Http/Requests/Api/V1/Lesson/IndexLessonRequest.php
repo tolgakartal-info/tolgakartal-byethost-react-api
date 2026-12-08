@@ -15,7 +15,7 @@ class IndexLessonRequest extends FormRequest
     {
         return [
         //'term_id' => ['required', 'integer', 'exists:terms,id'],
-        'grade_id' => ['required', 'integer', 'exists:grades,id'],
+        'grade_id' => ['nullable', 'integer', 'exists:grades,id'],
         //'lesson_status_id' => ['required', 'integer', 'exists:lesson_status,id'],
         ];
     }
